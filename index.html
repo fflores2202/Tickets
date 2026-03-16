@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Solicitudes de Compra | Odoo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* PALETA CORPORATIVA SOMOS CUADRO */
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; color: #1e293b; }
+        .text-brand { color: #1C2A48; }
+        .bg-brand { background-color: #1C2A48; }
+        
+        /* Efectos para las nuevas tarjetas horizontales */
+        .step-card { 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .step-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Efecto pulso para recordatorios importantes (Paso 3) */
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); border-color: #f97316; }
+            70% { box-shadow: 0 0 0 15px rgba(249, 115, 22, 0); border-color: #fb923c; }
+            100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); border-color: #f97316; }
+        }
+        .alert-pulse { 
+            animation: pulse-border 2.5s infinite; 
+            border: 2px solid #f97316;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- HEADER (Con un estilo ligeramente distinto para diferenciarlo de IT) -->
+    <header class="bg-gradient-to-br from-[#1C2A48] to-[#2a406e] text-white py-14 px-4 relative overflow-hidden border-b-8 border-orange-500">
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            
+            <!-- LOGO SOMOS CUADRO -->
+            <div class="mb-6 flex justify-center">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrcvX4Kc70eAZhCbiFtEbIiua6MjsLy0iqoQ&s" 
+                     alt="Logo Somos Cuadro" 
+                     class="h-24 rounded-lg shadow-xl bg-white p-2 object-contain">
+            </div>
+            
+            <div class="inline-block bg-white text-[#1C2A48] font-black px-4 py-1.5 rounded-full text-xs mb-4 tracking-widest uppercase shadow-md">
+                Operaciones y Compras
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">Gestión de Compras en Odoo</h1>
+            <p class="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto font-light">
+                Genera tus requerimientos y haz seguimiento en 4 simples pasos.
+            </p>
+        </div>
+        <!-- Decoraciones de fondo -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500 opacity-10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black/20 to-transparent"></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-16 space-y-24">
+
+        <!-- SECTION 1: EL PROCESO (NUEVO DISEÑO HORIZONTAL) -->
+        <section>
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-[#1C2A48] mb-3">Ruta de Solicitud</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">
+                    Sigue esta secuencia lineal para asegurar que tu solicitud sea procesada correctamente.
+                </p>
+            </div>
+
+            <!-- Contenedor Grid Horizontal de 4 Columnas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                
+                <!-- Línea conectora (Solo visible en pantallas grandes) -->
+                <div class="hidden lg:block absolute top-10 left-10 right-10 h-1 bg-gray-200 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-md step-card relative z-10 flex flex-col h-full border-t-4 border-[#1C2A48]">
+                    <div class="w-14 h-14 bg-[#1C2A48] text-white rounded-full flex items-center justify-center font-bold text-xl mb-6 shadow-md mx-auto ring-4 ring-white">1</div>
+                    <h3 class="font-bold text-lg text-[#1C2A48] text-center mb-2">Módulo Aprobaciones</h3>
+                    <p class="text-sm text-gray-500 text-center flex-grow">Ingresa a Odoo y haz clic en este icono desde tu panel principal.</p>
+                    
+                    <!-- IMAGEN SOLICITADA -->
+                    <div class="mt-6 flex justify-center">
+                        <img src="https://raw.githubusercontent.com/fflores2202/imagenes-de-Odoo/refs/heads/main/Captura%20de%20pantalla%202026-03-04%20163845.png" alt="Icono Aprobaciones" class="w-24 h-24 object-contain rounded-xl drop-shadow-md bg-gray-50 p-2" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1932/1932733.png'">
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-md step-card relative z-10 flex flex-col h-full border-t-4 border-cyan-500">
+                    <div class="w-14 h-14 bg-cyan-500 text-white rounded-full flex items-center justify-center font-bold text-xl mb-6 shadow-md mx-auto ring-4 ring-white">2</div>
+                    <h3 class="font-bold text-lg text-[#1C2A48] text-center mb-2">Selecciona el Tipo</h3>
+                    <p class="text-sm text-gray-500 text-center flex-grow">Identifica si necesitas una compra habitual o un producto totalmente nuevo.</p>
+                    <div class="mt-4 bg-cyan-50 text-cyan-800 p-3 rounded-lg text-xs text-center border border-cyan-100">
+                        Verifica las opciones detalladas más abajo 👇
+                    </div>
+                </div>
+
+                <!-- Step 3 (Con alerta visual) -->
+                <div class="bg-white rounded-2xl p-6 shadow-md step-card relative z-10 flex flex-col h-full alert-pulse">
+                    <div class="w-14 h-14 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold text-xl mb-6 shadow-md mx-auto ring-4 ring-white">3</div>
+                    <h3 class="font-bold text-lg text-orange-700 text-center mb-2">Llena el Formulario</h3>
+                    <p class="text-sm text-gray-600 text-center flex-grow">Completa detalladamente todos los campos que requiere el sistema.</p>
+                    <div class="mt-6 bg-orange-100 text-orange-800 p-3 rounded-lg text-xs font-bold text-center border-l-4 border-orange-500">
+                        ⚠️ ¡OBLIGATORIO!<br>Colocar el nombre del solicitante en los detalles.
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-md step-card relative z-10 flex flex-col h-full border-t-4 border-green-500">
+                    <div class="w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-xl mb-6 shadow-md mx-auto ring-4 ring-white">4</div>
+                    <h3 class="font-bold text-lg text-[#1C2A48] text-center mb-2">Enviar</h3>
+                    <p class="text-sm text-gray-500 text-center flex-grow">Verifica los datos y haz clic en "Enviar" para que pase a revisión.</p>
+                    <div class="mt-6 text-center">
+                        <span class="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full font-bold text-sm">✅ Listo para revisar</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2: TIPOS DE SOLICITUD (Diseño en tarjetas apiladas) -->
+        <section class="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-gray-200">
+            <div class="mb-10 border-b border-gray-100 pb-6">
+                <h2 class="text-3xl font-bold text-[#1C2A48]">Categorías Disponibles</h2>
+                <p class="text-gray-500 mt-2">Dentro del módulo, deberás elegir entre estas dos opciones principales.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Standard Purchase -->
+                <div class="flex flex-col sm:flex-row gap-6 items-start p-6 rounded-2xl bg-gray-50 hover:bg-[#1C2A48]/5 transition border border-transparent hover:border-[#1C2A48]/10">
+                    <div class="text-5xl bg-white p-4 rounded-xl shadow-sm">🛒</div>
+                    <div>
+                        <div class="inline-block bg-[#1C2A48] text-white text-[10px] px-2 py-0.5 font-bold rounded uppercase tracking-wider mb-2">Uso frecuente</div>
+                        <h3 class="font-bold text-xl text-[#1C2A48]">Solicitud de Compras</h3>
+                        <p class="text-sm text-gray-600 mt-2 leading-relaxed">Para todos aquellos productos que la empresa adquiere de forma habitual y que ya se encuentran registrados en nuestra base de datos.</p>
+                    </div>
+                </div>
+
+                <!-- New Product Purchase -->
+                <div class="flex flex-col sm:flex-row gap-6 items-start p-6 rounded-2xl bg-cyan-50/30 hover:bg-cyan-50 transition border border-transparent hover:border-cyan-100">
+                    <div class="text-5xl bg-white p-4 rounded-xl shadow-sm">🆕</div>
+                    <div>
+                        <div class="inline-block bg-cyan-500 text-white text-[10px] px-2 py-0.5 font-bold rounded uppercase tracking-wider mb-2">Creación requerida</div>
+                        <h3 class="font-bold text-xl text-[#1C2A48]">Compra (Nuevo Producto)</h3>
+                        <p class="text-sm text-gray-600 mt-2 leading-relaxed">Opción exclusiva para artículos o insumos que <strong>nunca antes</strong> han sido solicitados y necesitan ser creados en el sistema.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Special Approvals Note -->
+            <div class="mt-10 bg-orange-50 p-6 rounded-2xl border border-orange-100 flex flex-col md:flex-row items-center gap-6">
+                <div class="text-4xl bg-white p-3 rounded-full shadow-sm">📧</div>
+                <div>
+                    <h3 class="font-bold text-[#1C2A48]">¿Casos especiales o autorizaciones ejecutivas?</h3>
+                    <p class="text-sm text-gray-700 mt-1">Si la compra se sale de los parámetros regulares o necesita un visto bueno especial, canaliza la solicitud enviando los detalles <strong>vía correo electrónico</strong> a las gerencias respectivas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SEGUIMIENTO (TRACKING) -->
+        <section class="bg-[#1C2A48] rounded-3xl p-8 md:p-12 shadow-lg text-white">
+            <h2 class="text-3xl font-bold mb-8 text-center text-white">🔍 Panel de Seguimiento</h2>
+            
+            <!-- Path to finding the requests -->
+            <div class="bg-white/10 p-5 rounded-2xl backdrop-blur-sm mb-12 flex flex-col md:flex-row items-center justify-center gap-3 text-center md:text-left border border-white/20">
+                <span class="text-sm text-blue-200 uppercase tracking-widest font-bold mr-2">Ruta de consulta:</span>
+                <span class="font-bold text-white bg-white/20 px-4 py-2 rounded-lg">Aprobaciones</span>
+                <span class="text-orange-400">➔</span>
+                <span class="font-bold text-white bg-white/20 px-4 py-2 rounded-lg">Mis Aprobaciones</span>
+                <span class="text-orange-400">➔</span>
+                <span class="font-bold text-white bg-orange-500 px-4 py-2 rounded-lg shadow-md">Mis Solicitudes</span>
+            </div>
+
+            <div class="text-center mb-8">
+                <p class="text-blue-100 text-lg">Significado de los estados en tu historial:</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white text-gray-800 p-5 rounded-xl shadow-md border-b-4 border-blue-400 text-center transform hover:scale-105 transition">
+                    <span class="text-3xl block mb-2">📨</span>
+                    <span class="font-bold block text-lg">Enviado</span>
+                    <span class="text-xs text-gray-500 uppercase font-bold tracking-wider">En revisión</span>
+                </div>
+                <div class="bg-white text-gray-800 p-5 rounded-xl shadow-md border-b-4 border-green-500 text-center transform hover:scale-105 transition">
+                    <span class="text-3xl block mb-2">👍</span>
+                    <span class="font-bold block text-lg">Aprobado</span>
+                    <span class="text-xs text-gray-500 uppercase font-bold tracking-wider">Procesando</span>
+                </div>
+                <div class="bg-white text-gray-800 p-5 rounded-xl shadow-md border-b-4 border-red-500 text-center transform hover:scale-105 transition">
+                    <span class="text-3xl block mb-2">🛑</span>
+                    <span class="font-bold block text-lg">Rechazado</span>
+                    <span class="text-xs text-gray-500 uppercase font-bold tracking-wider">No procede</span>
+                </div>
+                <div class="bg-white text-gray-800 p-5 rounded-xl shadow-md border-b-4 border-gray-800 text-center transform hover:scale-105 transition">
+                    <span class="text-3xl block mb-2">✖️</span>
+                    <span class="font-bold block text-lg">Cancelado</span>
+                    <span class="text-xs text-gray-500 uppercase font-bold tracking-wider">Anulado</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center pb-8">
+            <a href="https://tiendascuadro.odoo.com/web#action=1157&model=approval.category&view_type=kanban&cids=1&menu_id=773" target="_blank" class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-10 rounded-full shadow-xl transition transform hover:scale-105 hover:-translate-y-1 no-underline text-lg">
+                Abrir Módulo de Aprobaciones
+            </a>
+            <p class="mt-8 text-sm text-gray-400 font-medium">Operaciones y Compras © Somos Cuadro</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
